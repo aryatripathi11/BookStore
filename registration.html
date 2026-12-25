@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url('../reg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    
+    .form-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 28px 36px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .form-card h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #141c2b;
+    }
+
+    .form-card label {
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-card input[type="text"],
+    .form-card input[type="password"],
+    .form-card input[type="email"],
+    .form-card textarea,
+    .form-card select {
+      width: 100%;
+      padding: 8px 10px;
+      margin: 6px 0 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .radio-group, .checkbox-group {
+      margin: 8px 0 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: #141c2b;
+      color: #d4af37;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: #d4af37;
+      color: #141c2b;
+    }
+
+    .form-box {
+    background: rgba(0, 0, 0, 0.65); 
+    backdrop-filter: blur(6px);       
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.15); 
+    border-radius: 10px;
+    padding: 24px 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    width: 100%;
+    max-width: 440px;
+    color: #ffffff;                    
+}
+
+
+.form-box h2 {
+  color: #f1c40f;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.form-box label {
+  color: #f1f5f9;
+  font-weight: 500;
+  font-size: 13px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+
+.form-box input[type="text"],
+.form-box input[type="password"],
+.form-box textarea,
+.form-box select {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 6px 8px;
+  width: 100%;
+  outline: none;
+}
+
+.form-box input::placeholder {
+  color: #434a54;
+}
+
+
+.row-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #e2e8f0;
+}
+
+.row-group label {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  font-weight: normal;
+  color: #e2e8f0;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+.row-group input[type="radio"],
+.row-group input[type="checkbox"] {
+  margin: 0;
+  width: auto;
+  cursor: pointer;
+}
+
+
+  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+    function validateForm(event) {
+  const nameInput = document.getElementById("name");
+  const name = nameInput ? nameInput.value.trim() : "";
+  if (!/^[a-zA-Z\s]{3,30}$/.test(name)) {
+    alert("Please enter a valid full name (letters only, at least 3 characters).");
+    if (event) event.preventDefault();
+    if (nameInput) nameInput.focus();
+    return false;
+  }
+
+  const passwordInput = document.getElementById("password");
+  const password = passwordInput ? passwordInput.value : "";
+  const passwordRegex = /^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{6,}$/;
+  if (!passwordRegex.test(password)) {
+    alert("Password must be at least 6 characters long and include at least one number and one special character (@, #, $, etc.).");
+    if (event) event.preventDefault();
+    if (passwordInput) passwordInput.focus();
+    return false;
+  }
+
+  const emailInput = document.getElementById("email");
+  const email = emailInput ? emailInput.value.trim() : "";
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert("Please enter a valid email address (e.g., name@example.com).");
+    if (event) event.preventDefault();
+    if (emailInput) emailInput.focus();
+    return false;
+  }
+
+  const phoneInput = document.getElementById("phone");
+  const phone = phoneInput ? phoneInput.value.trim() : "";
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    alert("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.");
+    if (event) event.preventDefault();
+    if (phoneInput) phoneInput.focus();
+    return false;
+  }
+
+  const genderOptions = document.getElementsByName("sex");
+  let genderSelected = false;
+  for (let i = 0; i < genderOptions.length; i++) {
+    if (genderOptions[i].checked) {
+      genderSelected = true;
+      break;
+    }
+  }
+  if (!genderSelected) {
+    alert("Please select your gender.");
+    if (event) event.preventDefault();
+    return false;
+  }
+
+  const address = document.getElementById("address");
+  if (address && address.value.trim().length < 10) {
+    alert("Please provide a more detailed address (at least 10 characters).");
+    if (event) event.preventDefault();
+    address.focus();
+    return false;
+  }
+
+  alert("Registration Successful!");
+  return true;
+}
+
+</script>
+</head>
+<body style="min-height: 100vh; display: flex; justify-content: center; align-items: center; background-image: url('../register.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; margin: 0; padding: 20px;">
+
+  <div class="form-box">
+    <h2>Registration Form</h2>
+
+    <form action="submit.php" method="post" onsubmit="return validateForm(event)">
+      
+      <div style="margin-bottom: 10px;">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="email">E-mail:</label>
+        <input type="text" id="email" name="email" required>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" name="phone" required>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label>Sex:</label>
+        <div class="row-group">
+          <label><input type="radio" name="sex" value="male"> Male</label>
+          <label><input type="radio" name="sex" value="female"> Female</label>
+          <label><input type="radio" name="sex" value="others"> Others</label>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="dob">Date of Birth:</label>
+        <div class="row-group">
+          <select id="day" name="day" style="width: auto;">
+            <option value="">Day</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+          <select id="month" name="month" style="width: auto;">
+            <option value="">Month</option>
+            <option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option>
+          </select>
+          <select id="year" name="year" style="width: auto;">
+            <option value="">Year</option>
+            <option>2004</option><option>2005</option><option>2006</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label>Languages known:</label>
+        <div class="row-group">
+          <label><input type="checkbox" name="Languages" value="english"> English</label>
+          <label><input type="checkbox" name="Languages" value="telugu"> Telugu</label>
+          <label><input type="checkbox" name="Languages" value="hindi"> Hindi</label>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" rows="2"></textarea>
+      </div>
+
+      <input type="submit" class="submit-btn" value="Register">
+    </form>
+  </div>
+
+</body>
+</html>
+</html>

@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Survey</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b12;
+            color: #f5f7ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .survey-container {
+            width: 100%;
+            max-width: 600px;
+            background: #141a26;
+            padding: 35px;
+            border: 1px solid #26364f;
+            border-top: 5px solid #ffd43b;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #ffd43b;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab8cc;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .blue-line {
+            width: 65px;
+            height: 4px;
+            background: #3694ff;
+            border-radius: 5px;
+            margin: 0 auto 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f5f7ff;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            background: #090e18;
+            color: #ffffff;
+            border: 1px solid #35445b;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3694ff;
+            box-shadow: 0 0 0 3px rgba(54, 148, 255, 0.15);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #8290a5;
+        }
+
+        select option {
+            background: #141a26;
+            color: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ffd43b;
+            color: #080b12;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3694ff;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(54, 148, 255, 0.25);
+        }
+
+        .footer {
+            text-align: center;
+            color: #8290a5;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        .footer span {
+            color: #ffd43b;
+        }
+
+        @media (max-width: 480px) {
+            .survey-container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="survey-container">
+        <h1>Feedback Survey</h1>
+        <p class="subtitle">
+            Your opinion matters! Help us improve your experience.
+        </p>
+
+        <div class="blue-line"></div>
+
+        <form action="#">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age Group</label>
+                <select id="age" name="age" required>
+                    <option value="">Select your age group</option>
+                    <option>Under 18</option>
+                    <option>18–25</option>
+                    <option>26–40</option>
+                    <option>Above 40</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="comments">Your Feedback</label>
+                <textarea id="comments" name="comments"
+                          placeholder="Share your thoughts with us..."
+                          required></textarea>
+            </div>
+
+            <button type="submit">Submit Feedback →</button>
+        </form>
+
+        <p class="footer">
+            Designed with <span>★</span> for a better experience
+        </p>
+    </div>
+</body>
+</html>
